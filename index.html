@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kichangachui Secondary School (S1374) — Official Portal</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/new.css">
+</head>
+<body>
+
+    <!-- OFFICIAL HEADER -->
+    <header class="official-header">
+        <img src="KICHAN/images.jpeg" alt="Tanzania Emblem" class="crest-box">
+        <div class="header-center">
+            <div class="gov-sub">The United Republic Of Tanzania</div>
+            <div class="gov-sub">President's Office (RALG) &bull; Kigoma Ujiji Municipal Council</div>
+            <h1>KICHANGACHUI SECONDARY SCHOOL</h1>
+            <div class="motto">Registration No: S1374 &bull; Education Is a Basic Investment &bull; P.O. Box 524, Kigoma</div>
+        </div>
+        <img src="KICHAN/Screenshot 2026-12-22 003927.png" alt="School Emblem" class="crest-box">
+    </header>
+
+    <!-- SEARCH / QUICK FILTER BAND -->
+    <section class="search-band">
+        <div class="search-band-left">
+            <h2>What do you want to check?</h2>
+        </div>
+        <div class="search-controls">
+            <select id="quick-level">
+                <option value="ALL">Choose level</option>
+                <option value="Form 1">Form 1</option>
+                <option value="Form 2">Form 2</option>
+                <option value="Form 3">Form 3</option>
+                <option value="Form 4">Form 4</option>
+            </select>
+            <input type="text" id="quick-query" placeholder="Type student name, index/reg no, or subject">
+            <button class="search-btn" onclick="quickSearch()">Search</button>
+        </div>
+        <a href="#pastpapers" class="browse-link" onclick="loadSection('pastpapers', document.querySelector('[data-sec=pastpapers]'))">Browse past papers &rarr;</a>
+    </section>
+
+    <!-- HORIZONTAL NAVIGATION (7 CORE SECTIONS) -->
+    <nav class="topnav">
+        <a class="nav-link active" data-sec="about" onclick="loadSection('about', this)">About School</a>
+        <a class="nav-link" data-sec="academics" onclick="loadSection('academics', this)">Academics</a>
+        <a class="nav-link" data-sec="registration" onclick="loadSection('registration', this)">Registration</a>
+        <a class="nav-link" data-sec="results" onclick="loadSection('results', this)">Results</a>
+        <a class="nav-link" data-sec="ranking" onclick="loadSection('ranking', this)">Ranking</a>
+        <a class="nav-link" data-sec="pastpapers" onclick="loadSection('pastpapers', this)">Past papers</a>
+        <a class="nav-link" data-sec="news" onclick="loadSection('news', this)">News</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrap">
+        <div class="card" id="content-area"></div>
+    </main>
+
+    <!-- SCHOOL IN NUMBERS BAND -->
+    <section class="stats-hero">
+        <h2>Kichangachui in Numbers</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="material-icons-outlined">menu_book</span>
+                <div class="stat-num">13</div>
+                <div class="stat-label">Subjects Offered</div>
+            </div>
+            <div class="stat-item">
+                <span class="material-icons-outlined">groups</span>
+                <div class="stat-num">48</div>
+                <div class="stat-label">Teachers &amp; Staff</div>
+            </div>
+            <div class="stat-item">
+                <span class="material-icons-outlined">diversity_3</span>
+                <div class="stat-num">1,240</div>
+                <div class="stat-label">Students (Form 1–4)</div>
+            </div>
+            <div class="stat-item">
+                <span class="material-icons-outlined">school</span>
+                <div class="stat-num">94.5%</div>
+                <div class="stat-label">Pass Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3-COLUMN FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="KICHAN/unnamed (2).webp" alt="Kichangachui Emblem">
+                <h3>Kichangachui Secondary School</h3>
+                <p>Centre Code: S1374 &bull; Kigoma Ujiji</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>&#9742; +255 700 000 000</p>
+                <p>&#128205; P.O. Box 524, Kigoma Ujiji - Tanzania</p>
+                <p>&#9993; info@kichangachui.ac.tz</p>
+                <h3 style="margin-top:20px;">Follow Us</h3>
+                <a href="#news">Facebook</a>
+                <a href="#news">YouTube</a>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#about" onclick="loadSection('about', document.querySelector('[data-sec=about]'))">&rarr; About School</a>
+                <a href="#academics" onclick="loadSection('academics', document.querySelector('[data-sec=academics]'))">&rarr; Academics</a>
+                <a href="#registration" onclick="loadSection('registration', document.querySelector('[data-sec=registration]'))">&rarr; Student Registration</a>
+                <a href="#results" onclick="loadSection('results', document.querySelector('[data-sec=results]'))">&rarr; Results Portal</a>
+                <a href="#ranking" onclick="loadSection('ranking', document.querySelector('[data-sec=ranking]'))">&rarr; Ranking of School</a>
+                <a href="#pastpapers" onclick="loadSection('pastpapers', document.querySelector('[data-sec=pastpapers]'))">&rarr; Past Papers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="year"></span> Kichangachui Secondary School (S1374) &bull; Kigoma Ujiji Municipal Council.
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Preview">
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const subjectsList = [
+            "Mathematics", "Physics", "Chemistry", "Biology",
+            "English Language", "Kiswahili", "Geography", "History",
+            "Civics", "Book Keeping", "Commerce", "Information & Computer Studies",
+            "Bible Knowledge / Islamic Knowledge"
+        ];
+
+        const nationalResults = [
+            { indexNo: "S1374-0501", name: "Amina Juma", form: "Form 4", division: "I (7)", gpa: "1.4", status: "Passed" },
+            { indexNo: "S1374-0502", name: "Baraka Paulo", form: "Form 4", division: "I (11)", gpa: "2.1", status: "Passed" },
+            { indexNo: "S1374-0503", name: "Neema Hassan", form: "Form 4", division: "II (15)", gpa: "2.9", status: "Passed" },
+            { indexNo: "S1374-0504", name: "Josphat Mwenda", form: "Form 4", division: "II (17)", gpa: "3.3", status: "Passed" }
+        ];
+
+        const midtermResults = [
+            { indexNo: "S1374-0101", name: "Amina Juma", form: "Form 4", math: 82, phy: 76, chem: 79, eng: 85, grade: "A" },
+            { indexNo: "S1374-0102", name: "Baraka Paulo", form: "Form 4", math: 74, phy: 68, chem: 71, eng: 75, grade: "B" },
+            { indexNo: "S1374-0103", name: "Neema Hassan", form: "Form 2", math: 90, phy: 84, chem: 88, eng: 80, grade: "A" },
+            { indexNo: "S1374-0104", name: "Josphat Mwenda", form: "Form 3", math: 61, phy: 58, chem: 64, eng: 70, grade: "C" }
+        ];
+
+        const terminalResults = [
+            { indexNo: "S1374-0101", name: "Amina Juma", form: "Form 4", math: 86, phy: 81, chem: 83, eng: 88, grade: "A" },
+            { indexNo: "S1374-0102", name: "Baraka Paulo", form: "Form 4", math: 77, phy: 72, chem: 74, eng: 79, grade: "B" },
+            { indexNo: "S1374-0103", name: "Neema Hassan", form: "Form 2", math: 92, phy: 87, chem: 89, eng: 84, grade: "A" },
+            { indexNo: "S1374-0104", name: "Josphat Mwenda", form: "Form 3", math: 66, phy: 63, chem: 69, eng: 74, grade: "B" }
+        ];
+
+        const rankingData = [
+            { year: "2022", level: "Municipal", position: "9 / 42", passRate: 81.0, note: "Steady CSEE performance" },
+            { year: "2023", level: "Municipal", position: "7 / 44", passRate: 84.5, note: "Improved science practical scores" },
+            { year: "2024", level: "Municipal", position: "5 / 45", passRate: 88.2, note: "Strong Form 4 & Form 2 results" },
+            { year: "2025", level: "Municipal", position: "3 / 47", passRate: 91.8, note: "Expanded remedial classes" },
+            { year: "2026", level: "Municipal", position: "2 / 48", passRate: 94.5, note: "Top-tier municipal standing" }
+        ];
+
+        const pastPapers = [
+            { title: "Basic Mathematics — CSEE Past Paper (2025)", form: "Form 4", file: "https://www.necta.go.tz" },
+            { title: "Physics — Mock Examination (2025)", form: "Form 4", file: "https://www.necta.go.tz" },
+            { title: "Chemistry — Practical Guide & Paper (2025)", form: "Form 4", file: "https://www.necta.go.tz" },
+            { title: "English Language — FTNA Past Paper (2024)", form: "Form 2", file: "https://www.necta.go.tz" }
+        ];
+
+        const newsItems = [
+            { date: "December 22, 2026", title: "2027 Academic Term Reporting & Admissions", body: "Selected Form 1 students and Form 4 resitters are advised to download the Joining Instructions under Registration prior to reporting." },
+            { date: "December 10, 2026", title: "CSEE Resitter Examination Centre (S1374)", body: "Kichangachui Secondary School remains an authorized examination venue for private and Form 4 resitter candidates in Kigoma Ujiji." },
+            { date: "November 28, 2026", title: "Laboratory & Library Excellence Drive", body: "Science departments have scheduled practical readiness sessions for incoming Form 1 to Form 4 learners." }
+        ];
+
+        let currentResultTab = 'national';
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        function quickSearch() {
+            const level = document.getElementById('quick-level').value;
+            const q = document.getElementById('quick-query').value.trim();
+            loadSection('results', document.querySelector('[data-sec=results]'));
+            const input = document.getElementById('result-query');
+            const formSel = document.getElementById('result-form');
+            if (input) input.value = q;
+            if (formSel) formSel.value = level;
+            renderResultsTable();
+        }
+
+        function downloadJoiningInstructions() {
+            const content = [
+                "KICHANGACHUI SECONDARY SCHOOL (REG NO: S1374)",
+                "Kigoma Ujiji Municipal Council | P.O. Box 524, Kigoma, Tanzania",
+                "Motto: Education Is a Basic Investment",
+                "================================================================",
+                "JOINING INSTRUCTIONS — FORM 1 TO FORM 4 & RESITTERS",
+                "",
+                "1. School Type: Public (Government) Secondary School (Form 1 - Form 4)",
+                "2. Official Uniforms:",
+                "   - Female Students: White shirt with green skirt/uniform",
+                "   - Male Students: White shirt with maroon (damu ya mzee) trousers",
+                "3. Required Documents: Birth certificate copy, primary/secondary leaving report, passport photos.",
+                "4. Academic Supplies: Exercise books, scientific calculator, mathematical set, lab coat (recommended).",
+                "5. Examination Centre Note: Registered Form 4 resitters must bring NECTA candidate index verification."
+            ].join("\n");
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Kichangachui_S1374_Joining_Instructions.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function loadSection(section, el) {
+            if (el) {
+                document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+                el.classList.add('active');
+            }
+            const area = document.getElementById('content-area');
+
+            if (section === 'about') {
+                area.innerHTML = `
+                    <div class="hero-welcome">
+                        <div>
+                            <h3>Welcome to Kichangachui Secondary School</h3>
+                            <p>A proud public secondary school under Kigoma Ujiji Municipal Council, nurturing disciplined, capable, and forward-looking learners from Form 1 to Form 4.</p>
+                        </div>
+                        <span class="meta-badge" style="background:#3d998d;color:#fff;">Reg. No: S1374</span>
+                    </div>
+
+                    <div class="meta-badges">
+                        <span class="meta-badge">Public (Government) School</span>
+                        <span class="meta-badge">Location: Kigoma Ujiji, Tanzania</span>
+                        <span class="meta-badge">Levels: Form 1 – Form 4</span>
+                        <span class="meta-badge">NECTA Resitter Centre</span>
+                    </div>
+
+                    <p>Located in the heart of <strong>Kigoma Ujiji</strong>, Kichangachui Secondary School (Registration No. <strong>S1374</strong>) combines strong academic standards, civic values, and accessible public education. Parents, students, and visitors are welcomed into a supportive campus committed to academic excellence and character formation.</p>
+
+                    <div class="grid-2">
+                        <div class="media-card">
+                            <img src="KICHAN/images (2).jpeg" alt="Students and teacher in official uniforms" onclick="openLightbox(this.src)">
+                            <div class="media-caption">
+                                <strong>Official School Uniforms &amp; Campus Spirit</strong><br>
+                                <span class="uniform-pill pill-girls">Female: White &amp; Green</span>
+                                <span class="uniform-pill pill-boys">Male: White &amp; Maroon (Damu ya Mzee)</span>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <h3>Why Choose Kichangachui (S1374)?</h3>
+                            <p><strong>Government-Backed Quality:</strong> Affordable, structured secondary education from Form 1 through Form 4 aligned with national curricula.</p>
+                            <p><strong>Qualified Faculty:</strong> Dedicated teachers guiding students in sciences, humanities, languages, and practical skills.</p>
+                            <p><strong>Exam Readiness:</strong> Active examination centre supporting regular candidates and Form 4 resitters.</p>
+                            <p style="margin-bottom:0;"><strong>Address:</strong> P.O. Box 524, Kigoma Ujiji, Tanzania.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (section === 'academics') {
+                area.innerHTML = `
+                    <h2>Academics &amp; Learning Facilities</h2>
+                    <p>Kichangachui Secondary School (<strong>S1374</strong>) delivers comprehensive lower-secondary education (Form 1–Form 4) supported by hands-on science laboratories, reading resources, and national examination preparation.</p>
+
+                    <div class="info-box" style="margin-bottom:18px;">
+                        <h3>Form 4 Resitter Examination Centre</h3>
+                        <p style="margin-bottom:0;">Kichangachui Secondary School serves as an authorized examination centre for <strong>Form 4 resitters (private/retake candidates)</strong> in Kigoma Ujiji. Candidates should verify registration deadlines and bring official identification during examination periods.</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="media-card">
+                            <img src="KICHAN/images (1).jpeg" alt="Science Laboratory Practical" onclick="openLightbox(this.src)">
+                            <div class="media-caption"><strong>Science Laboratory:</strong> Practical titration, apparatus handling, and supervised experiments for Chemistry, Biology, and Physics.</div>
+                        </div>
+                        <div class="media-card">
+                            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80" alt="School Library" onerror="this.src='KICHAN/unnamed.webp'" onclick="openLightbox(this.src)">
+                            <div class="media-caption"><strong>School Library &amp; Study Hall:</strong> Quiet reading space, reference textbooks, and past-paper revision shelves for students.</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top:22px;color:var(--navy-dark);">Subjects Taught (Form 1 – Form 4)</h3>
+                    <ul class="subject-list">
+                        ${subjectsList.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                `;
+            } else if (section === 'registration') {
+                area.innerHTML = `
+                    <h2>Student Registration &amp; Joining Instructions</h2>
+                    <p>New Form 1 entrants, transfer students, and Form 4 resitters can review and download the official joining instructions below before submitting a registration record.</p>
+
+                    <div class="info-box" style="margin-bottom:18px;">
+                        <h3>Official Joining Instructions (S1374)</h3>
+                        <p>Includes uniform specifications (<strong>Female:</strong> White &amp; Green; <strong>Male:</strong> White &amp; Maroon / Damu ya Mzee), required documents, reporting checklist, and resitter verification notes.</p>
+                        <button type="button" class="btn" onclick="downloadJoiningInstructions()">
+                            <span class="material-icons-outlined">download</span> Download Joining Instructions
+                        </button>
+                    </div>
+
+                    <form onsubmit="submitRegistration(event)">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="reg-name">Student Full Name</label>
+                                <input type="text" id="reg-name" placeholder="e.g., Asha Juma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-form">Level / Category</label>
+                                <select id="reg-form" required>
+                                    <option value="Form 1">Form 1</option>
+                                    <option value="Form 2">Form 2</option>
+                                    <option value="Form 3">Form 3</option>
+                                    <option value="Form 4">Form 4</option>
+                                    <option value="Form 4 Resitter">Form 4 Resitter</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-parent">Parent / Guardian Phone</label>
+                                <input type="tel" id="reg-parent" placeholder="e.g., +255 712 345 678" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Submit Registration</button>
+                        <button type="button" class="btn btn-outline" onclick="clearRegistrations()" style="margin-left:8px;">Clear Records</button>
+                    </form>
+                    <div id="reg-list-wrap"></div>
+                `;
+                renderRegistrations();
+            } else if (section === 'results') {
+                area.innerHTML = `
+                    <h2>Examination Results</h2>
+                    <p>Select a results category below to view National Examination records (linked to NECTA), Midterm assessments, or Terminal examination results.</p>
+
+                    <div class="sub-tabs">
+                        <button class="sub-tab ${currentResultTab === 'national' ? 'active' : ''}" onclick="switchResultTab('national', this)">National Examination Results</button>
+                        <button class="sub-tab ${currentResultTab === 'midterm' ? 'active' : ''}" onclick="switchResultTab('midterm', this)">Midterm Exam Results</button>
+                        <button class="sub-tab ${currentResultTab === 'terminal' ? 'active' : ''}" onclick="switchResultTab('terminal', this)">Terminal Exam Results</button>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom:12px;">
+                        <select id="result-form" onchange="renderResultsTable()" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+                            <option value="ALL">All Levels</option>
+                            <option value="Form 1">Form 1</option>
+                            <option value="Form 2">Form 2</option>
+                            <option value="Form 3">Form 3</option>
+                            <option value="Form 4">Form 4</option>
+                        </select>
+                        <input type="text" id="result-query" placeholder="Search by candidate/index number or student name..." oninput="renderResultsTable()" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+                    </div>
+
+                    <div id="necta-banner" style="margin-bottom:14px;"></div>
+                    <div class="table-wrap" id="results-table"></div>
+                `;
+                renderResultsTable();
+            } else if (section === 'ranking') {
+                area.innerHTML = `
+                    <h2>School Performance Ranking &amp; Trend</h2>
+                    <p>Historical standing and pass-rate progression for Kichangachui Secondary School (<strong>S1374</strong>) in Kigoma Ujiji.</p>
+                    <div class="grid-2" style="max-width:340px;">
+                        <select id="ranking-year" onchange="renderRanking()" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+                            <option value="ALL">All Years (2022–2026)</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap" id="ranking-table"></div>
+                    <div class="chart-box">
+                        <h3 style="margin-bottom:10px;color:var(--navy-dark);">Pass Rate Trend (%) — 2022 to 2026</h3>
+                        <canvas id="rankingChart" width="900" height="320"></canvas>
+                    </div>
+                `;
+                renderRanking();
+            } else if (section === 'pastpapers') {
+                area.innerHTML = `
+                    <h2>Past Papers &amp; Revision Materials</h2>
+                    <p>Access past examination papers and official NECTA archives for Form 2 and Form 4 preparation.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Examination Paper</th><th>Level</th><th>Resource</th></tr></thead>
+                            <tbody>
+                                ${pastPapers.map(p => `
+                                    <tr>
+                                        <td>${p.title}</td>
+                                        <td>${p.form}</td>
+                                        <td><a href="${p.file}" target="_blank" rel="noopener" class="btn btn-outline" style="padding:6px 12px;font-size:12px;">Open NECTA Portal</a></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (section === 'news') {
+                area.innerHTML = `
+                    <h2>School News &amp; Announcements</h2>
+                    <div class="grid-2" style="grid-template-columns:1fr;">
+                        ${newsItems.map(n => `
+                            <div class="info-box">
+                                <small style="color:var(--text-muted);">${n.date}</small>
+                                <h3 style="margin-top:4px;">${n.title}</h3>
+                                <p style="margin-bottom:0;">${n.body}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function switchResultTab(tab, btn) {
+            currentResultTab = tab;
+            document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderResultsTable();
+        }
+
+        function renderResultsTable() {
+            const banner = document.getElementById('necta-banner');
+            const tableWrap = document.getElementById('results-table');
+            if (!tableWrap) return;
+
+            const q = (document.getElementById('result-query')?.value || '').toLowerCase().trim();
+            const lvl = document.getElementById('result-form')?.value || 'ALL';
+
+            if (currentResultTab === 'national') {
+                if (banner) {
+                    banner.innerHTML = `
+                        <div class="info-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+                            <div>
+                                <strong>NECTA Official Verification:</strong> For official CSEE/FTNA gazetted results of centre <strong>S1374</strong>, visit the official NECTA portal.
+                            </div>
+                            <a href="https://www.necta.go.tz" target="_blank" rel="noopener" class="btn">Visit NECTA Page &rarr;</a>
+                        </div>
+                    `;
+                }
+                const rows = nationalResults.filter(r =>
+                    (lvl === 'ALL' || r.form === lvl) &&
+                    (r.indexNo.toLowerCase().includes(q) || r.name.toLowerCase().includes(q))
+                );
+                tableWrap.innerHTML = rows.length
+                    ? `<table><thead><tr><th>Index No.</th><th>Student Name</th><th>Level</th><th>Division</th><th>GPA</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.indexNo}</td><td>${r.name}</td><td>${r.form}</td><td><strong>${r.division}</strong></td><td>${r.gpa}</td><td>${r.status}</td></tr>`).join('')}</tbody></table>`
+                    : '<p>No matching national examination records found.</p>';
+            } else {
+                if (banner) banner.innerHTML = '';
+                const source = currentResultTab === 'midterm' ? midtermResults : terminalResults;
+                const rows = source.filter(r =>
+                    (lvl === 'ALL' || r.form === lvl) &&
+                    (r.indexNo.toLowerCase().includes(q) || r.name.toLowerCase().includes(q))
+                );
+                tableWrap.innerHTML = rows.length
+                    ? `<table><thead><tr><th>Index No.</th><th>Student Name</th><th>Level</th><th>Math</th><th>Phy</th><th>Chem</th><th>Eng</th><th>Grade</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.indexNo}</td><td>${r.name}</td><td>${r.form}</td><td>${r.math}</td><td>${r.phy}</td><td>${r.chem}</td><td>${r.eng}</td><td><strong>${r.grade}</strong></td></tr>`).join('')}</tbody></table>`
+                    : '<p>No matching examination records found.</p>';
+            }
+        }
+
+        function renderRanking() {
+            const yr = document.getElementById('ranking-year')?.value || 'ALL';
+            const rows = yr === 'ALL' ? rankingData : rankingData.filter(r => r.year === yr);
+            document.getElementById('ranking-table').innerHTML = `
+                <table>
+                    <thead><tr><th>Year</th><th>Level</th><th>Position</th><th>Pass Rate</th><th>Summary</th></tr></thead>
+                    <tbody>${rows.map(r => `<tr><td>${r.year}</td><td>${r.level}</td><td><strong>${r.position}</strong></td><td>${r.passRate}%</td><td>${r.note}</td></tr>`).join('')}</tbody>
+                </table>
+            `;
+            drawRankingChart();
+        }
+
+        function drawRankingChart() {
+            const canvas = document.getElementById('rankingChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const padL = 60, padR = 30, padT = 30, padB = 50;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+            const minVal = 75, maxVal = 100;
+
+            // Grid lines
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.font = '12px Segoe UI, Arial, sans-serif';
+            ctx.fillStyle = '#475569';
+            for (let v = minVal; v <= maxVal; v += 5) {
+                const y = padT + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(w - padR, y);
+                ctx.stroke();
+                ctx.fillText(v + '%', 14, y + 4);
+            }
+
+            // Plot line
+            const pts = rankingData.map((d, i) => {
+                const x = padL + (i / (rankingData.length - 1)) * plotW;
+                const y = padT + plotH - ((d.passRate - minVal) / (maxVal - minVal)) * plotH;
+                return { x, y, label: d.year, val: d.passRate };
+            });
+
+            ctx.strokeStyle = '#0f1b2d';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+
+            pts.forEach(p => {
+                ctx.fillStyle = '#3d998d';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0f1b2d';
+                ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
+                ctx.fillText(p.val + '%', p.x - 16, p.y - 12);
+                ctx.fillStyle = '#334155';
+                ctx.font = '12px Segoe UI, Arial, sans-serif';
+                ctx.fillText(p.label, p.x - 14, h - 18);
+            });
+        }
+
+        function submitRegistration(e) {
+            e.preventDefault();
+            const entry = {
+                name: document.getElementById('reg-name').value.trim(),
+                form: document.getElementById('reg-form').value,
+                parent: document.getElementById('reg-parent').value.trim(),
+                date: new Date().toLocaleDateString()
+            };
+            const list = JSON.parse(localStorage.getItem('kss_registrations') || '[]');
+            list.push(entry);
+            localStorage.setItem('kss_registrations', JSON.stringify(list));
+            e.target.reset();
+            renderRegistrations();
+        }
+
+        function renderRegistrations() {
+            const list = JSON.parse(localStorage.getItem('kss_registrations') || '[]');
+            const wrap = document.getElementById('reg-list-wrap');
+            if (!wrap) return;
+            if (!list.length) {
+                wrap.innerHTML = '<p style="margin-top:16px;">No registration submissions recorded in this browser yet.</p>';
+                return;
+            }
+            wrap.innerHTML = `
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Student Name</th><th>Level</th><th>Parent / Guardian</th><th>Date</th></tr></thead>
+                        <tbody>${list.map(r => `<tr><td>${r.name}</td><td>${r.form}</td><td>${r.parent}</td><td>${r.date}</td></tr>`).join('')}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function clearRegistrations() {
+            localStorage.removeItem('kss_registrations');
+            renderRegistrations();
+        }
+
+        loadSection('about');
+    </script>
+</body>
+</html>
